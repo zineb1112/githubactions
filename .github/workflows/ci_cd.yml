@@ -15,7 +15,7 @@ jobs:
 
   # JOB 1 : Tests
   test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       # Récupérer le code
@@ -40,7 +40,7 @@ jobs:
   # JOB 2 : Build Docker
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       # Récupérer le code
