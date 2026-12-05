@@ -1,0 +1,56 @@
+
+# Nom du workflow
+name: CI/CD Pipeline
+
+# Déclencheurs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Jobs
+jobs:
+
+  # JOB 1 : Tests
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupérer le code
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # Installer Python
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      # Installer les dépendances
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      # Exécuter les tests
+      - name: Lancer les tests
+        run: pytest -q
+
+  # JOB 2 : Build Docker
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupérer le code
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # Construire l'image Docker
+      - name: Construire l'image Docker
+        run: docker build -t myapp:${{ github.sha }} .
+
+      # Confirmer le build
+      - name: Confirmer le build
+        run: echo "Image construite avec le tag myapp:${GITHUB_SHA}"
+  
